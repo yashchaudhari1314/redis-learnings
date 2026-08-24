@@ -1,0 +1,26 @@
+services:
+  redis:
+    image: redis:latest # Using the latest official Redis image from Docker Hub 
+    container_name: redis_container
+    ports:
+      - "6379:6379" # exposing the default Redis port to the host machine
+    command: ["redis-server","--appendonly","yes"] #for data persistence which means that the data will be saved to disk and can be recovered after a restart
+    volumes:
+      - redis_data:/data
+    restart: always # for automatically restarting the container if it crashes or the Docker daemon restarts
+
+  mongodb:
+    image: mongo:latest # Using the latest official MongoDB image from Docker Hub
+    container_name: mongodb_container
+    ports:
+      - "27017:27017" # exposing the default MongoDB port to the host machine
+    environment:
+      - MONGO_INITDB_DATABASE:mongo_db # for initializing a default database when the container is first created
+    volumes:
+      - mongo_data:/data/db
+    restart: always # for automatically restarting the container if it crashes or the Docker daemon restarts
+
+volumes:
+  redis_data: # named volume for Redis data persistence 
+  mongo_data: # named volume for MongoDB data persistence
+  
